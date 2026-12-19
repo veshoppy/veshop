@@ -1,0 +1,48 @@
+# Publica a pasta site/ no GitHub Pages.
+# Roda: a cada envio (push) na main, depois que a atualizacao de produtos termina,
+# e tambem pode ser rodado a mao na aba Actions.
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    # Precisa ser igual ao "name:" do arquivo atualizar-produtos.yml
+    workflows: ["Atualizar produtos"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    # Se veio da atualizacao de produtos, so publica se ela deu certo
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Baixar arquivos
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empacotar a pasta site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publicar
+        id: deploy
+        uses: actions/deploy-pages@v4
