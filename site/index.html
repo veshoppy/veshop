@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VE Shop | Perfumes e cosméticos importados</title>
+<meta name="description" content="Perfumes árabes, importados e cosméticos com preço em dólar no Paraguai. Escolha no catálogo e faça seu pedido pelo WhatsApp com a VE Shop.">
+<meta name="theme-color" content="#1d130b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VE Shop">
+<meta property="og:title" content="VE Shop | Perfumes e cosméticos importados">
+<meta property="og:description" content="Perfumes árabes, importados e cosméticos com preço em dólar. Pedido direto pelo WhatsApp.">
+<meta property="og:image" content="assets/logo-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://resource.megaeletronicos.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <p class="topbar-note"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg><span class="t-long" id="rateLong">Cotação de referência, confirmada no ato da compra</span><span class="t-short" id="rateShort">US$ 1 = R$ 6,00 (referência)</span></p>
+    <div class="topbar-links">
+      <a class="topbar-wa" data-wa href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span data-wa-label>WhatsApp</span></a>
+      <a href="#/como-comprar" class="topbar-help"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg>Como comprar</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap header-in">
+    <a href="#/" class="brand">
+      <img src="assets/logo-180.png" width="56" height="56" alt="" class="brand-logo">
+      <span class="brand-text"><span class="brand-name">VE Shop</span><span class="brand-sub">Perfumaria e cosméticos</span></span>
+    </a>
+    <form class="search" role="search" id="searchForm">
+      <label for="q" class="sr">Buscar produtos</label>
+      <input id="q" name="q" type="search" placeholder="Busque por perfume, marca ou código" autocomplete="off" enterkeyhint="search">
+      <button type="submit" class="search-btn"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Buscar</span></button>
+    </form>
+    <nav class="hactions" aria-label="Atalhos">
+      <a href="#/como-comprar" class="hact hact-help"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span class="hact-l">Atendimento</span></a>
+      <a href="#/favoritos" class="hact"><span class="hact-ic"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><b class="count" id="favCount" hidden>0</b></span><span class="hact-l">Favoritos</span></a>
+      <button type="button" class="hact" id="cartBtn" aria-label="Abrir carrinho" aria-controls="cart" aria-expanded="false"><span class="hact-ic"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><b class="count" id="cartCount" hidden>0</b></span><span class="hact-l">Carrinho</span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="navbar">
+  <div class="wrap navbar-in">
+    <button type="button" class="cat-btn" id="catBtn" aria-expanded="false" aria-controls="catPanel"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>Categorias<svg class="i i-sm" aria-hidden="true"><use href="#i-down"/></svg></button>
+    <nav class="shortcuts" aria-label="Atalhos de categorias">
+      <a href="#/c/perfumaria?colecao=arabes">Perfumes árabes</a>
+      <a href="#/c/perfumaria?genero=Feminino">Femininos</a>
+      <a href="#/c/perfumaria?genero=Masculino">Masculinos</a>
+      <a href="#/c/perfumaria?sub=Body%20Splash%20%26%20Col%C3%B4nia">Body splash</a>
+      <a href="#/c/cosmeticos?sub=Maquiagens">Maquiagem</a>
+      <a href="#/c/cosmeticos?sub=Skincare">Skincare</a>
+      <a href="#/c/todos?promo=1" class="sc-promo">Promoções</a>
+    </nav>
+    <div class="rate-chip" title="Cotação de referência"><span>US$ 1</span><span class="rate-eq">=</span><strong id="rateChip">R$ 6,00</strong></div>
+  </div>
+  <div class="cat-panel" id="catPanel" hidden>
+    <div class="wrap cat-panel-in" id="catPanelIn"></div>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+  <div id="view" class="view" aria-live="polite">
+    <div class="wrap loading"><div class="spinner" aria-hidden="true"></div><p>Carregando catálogo</p></div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="f-about">
+      <a href="#/" class="f-brand"><img src="assets/logo-180.png" width="72" height="72" alt="VE Shop" loading="lazy"></a>
+      <p>Revenda de perfumes e cosméticos importados com preço em dólar.<br><span data-cidade>Ciudad del Este, Paraguai</span>. Atendemos clientes do Brasil.</p>
+    </div>
+    <div class="f-col">
+      <h2 class="f-h">Como comprar</h2>
+      <ol class="steps">
+        <li><span><b>Escolha</b> os produtos e adicione ao carrinho.</span></li>
+        <li><span><b>Envie o pedido</b> pelo WhatsApp com seu nome e cidade.</span></li>
+        <li><span><b>Combine</b> pagamento e retirada ou entrega com a loja.</span></li>
+      </ol>
+    </div>
+    <div class="f-col">
+      <h2 class="f-h">Contato</h2>
+      <ul class="f-list">
+        <li><a data-wa href="#" target="_blank" rel="noopener" class="f-wa"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span data-wa-label>WhatsApp</span></a></li>
+        <li id="fInsta" hidden><a href="#" target="_blank" rel="noopener" class="f-wa"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg><span>Instagram</span></a></li>
+        <li class="f-muted" data-cidade>Ciudad del Este, Paraguai</li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h2 class="f-h">Categorias</h2>
+      <ul class="f-list">
+        <li><a href="#/c/perfumaria">Perfumaria</a></li>
+        <li><a href="#/c/perfumaria?colecao=arabes">Perfumes árabes</a></li>
+        <li><a href="#/c/cosmeticos">Cosméticos</a></li>
+        <li><a href="#/c/todos?promo=1">Promoções</a></li>
+        <li><a href="#/favoritos">Favoritos</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap f-legal">
+    <p>Preços em dólar. O valor em reais usa uma cotação de referência. Preço e estoque podem mudar e são confirmados pelo WhatsApp.</p>
+    <p id="updated"></p>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Falar com a VE Shop pelo WhatsApp"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="cart" aria-label="Carrinho" aria-hidden="true" tabindex="-1">
+  <div class="drawer-head">
+    <h2>Seu carrinho</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Fechar carrinho"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart-f" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M5 18.5v-1A4.5 4.5 0 0 1 9.5 13h5a4.5 4.5 0 0 1 4.5 4.5v1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 18.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M7 10a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="4.5" y="9" width="3" height="4.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="16.5" y="9" width="3" height="4.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="5" cy="6.5" r="1.2" fill="currentColor"/><circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="5" cy="17.5" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.2 2.3c-.6.2-.9.7-.9 1.3v.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 0 1-12.2 4.7M5 12a7 7 0 0 1 12.2-4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17.5 3.5v4h-4M6.5 20.5v-4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 5v14M4 16l3 3 3-3M17 19V5M14 8l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M3.5 9.5 7 5h10l3.5 4.5L12 20 3.5 9.5Z M3.5 9.5h17M9 5l3 15M15 5l-3 15M7 5l2 4.5M17 5l-2 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.4Z"/></symbol>
+  </defs>
+</svg>
+<script src="app.js" defer></script>
+</body>
+</html>

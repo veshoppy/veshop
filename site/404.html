@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VE Shop</title>
+<meta name="robots" content="noindex">
+<style>body{margin:0;background:#1d130b;color:#e8c27a;font:16px/1.5 system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}a{color:#f5dca6}</style>
+<script>
+(function () {
+  // Descobre a pasta base (domínio próprio ou GitHub Pages de projeto) e volta para o início.
+  var seg = location.pathname.split('/').filter(Boolean)[0];
+  var go = function (base) { location.replace(base); };
+  if (!seg) return go('/');
+  fetch('/' + seg + '/data/config.json', { method: 'HEAD' })
+    .then(function (r) { go(r.ok ? '/' + seg + '/' : '/'); })
+    .catch(function () { go('/'); });
+})();
+</script>
+</head>
+<body><p>Redirecionando para a <a href="/">página inicial da VE Shop</a>.</p></body>
+</html>

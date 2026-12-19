@@ -1,0 +1,15 @@
+{
+  "name": "VE Shop",
+  "short_name": "VE Shop",
+  "description": "Perfumes e cosméticos importados com preço em dólar.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d130b",
+  "theme_color": "#1d130b",
+  "icons": [
+    {"src": "assets/logo-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "assets/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
