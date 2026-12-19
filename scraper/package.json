@@ -1,0 +1,16 @@
+{
+  "name": "veshop-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Coleta diaria de perfumes e cosmeticos da Mega Eletronicos para o site VE Shop",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "scrape": "node scrape.mjs",
+    "test": "node --test test.mjs",
+    "preview": "node preview.mjs"
+  },
+  "dependencies": {
+    "linkedom": "0.18.15"
+  }
+}
