@@ -400,7 +400,7 @@
 
     view.innerHTML =
       '<section class="hero"><div class="wrap hero-in"><div>' +
-      '<h1>Perfumes importados com preço do Paraguai</h1>' +
+      '<h1>Perfumes e cosméticos importados</h1>' +
       '<p>Árabes, grifes e cosméticos com estoque em Ciudad del Este. Monte seu pedido aqui e finalize com a loja pelo WhatsApp.</p>' +
       '<div class="hero-cta"><a class="btn btn-gold" href="#/c/perfumaria">Ver perfumes</a><a class="btn btn-ghost-l" href="#/como-comprar">Como comprar</a></div>' +
       '<div class="hero-facts"><span><b>' + items.length.toLocaleString('pt-BR') + '</b>produtos no catálogo</span>' +
